@@ -105,7 +105,7 @@ function activeSubscription(userId) {
   return db.get("SELECT * FROM subscriptions WHERE user_id=? AND status='active' AND expires_at>? ORDER BY expires_at DESC LIMIT 1", [userId, t]);
 }
 r.get('/membership/plans', auth.requireAuth, (req, res) => {
-  const groups = req.user.gender === 'male' ? ['service', 'premium'] : ['premium'];
+  const groups = req.user.gender === 'male' ? ['male_service', 'premium'] : ['premium'];
   const rows = db.all('SELECT * FROM membership_plans WHERE is_active=1 ORDER BY sort, id').filter(p => groups.includes(p.plan_group));
   res.json({ plans: rows.map(p => ({ ...p, benefits: json(p.benefits, {}) })), current: activeSubscription(req.user.id) ? decorateSub(activeSubscription(req.user.id)) : null });
 });
@@ -122,7 +122,7 @@ r.post('/membership/purchase', auth.requireAuth, auth.requireCapability('canMemb
   const b = req.body || {};
   const plan = db.get('SELECT * FROM membership_plans WHERE id=? AND is_active=1', [toInt(b.planId)]);
   if (!plan) fail(400, 'Plan not available');
-  if (req.user.gender === 'female' && plan.plan_group === 'service') fail(403, 'Service packages are for Male accounts only');
+  if (req.user.gender === 'female' && plan.plan_group === 'male_service') fail(403, 'Service packages are for Male accounts only');
   const key = `membership:${req.user.id}:${b.idempotencyKey || uuid()}`;
   db.tx(() => {
     if (plan.price_coins > 0) {
