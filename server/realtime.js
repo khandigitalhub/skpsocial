@@ -136,7 +136,7 @@ function init(io) {
       // Expire stale ringing calls (missed calls), never charging them.
       const ringSec = Number((settings.get('calls') || {}).ringTimeoutSec || 40);
       const ringCut = new Date(Date.now() - ringSec * 1000).toISOString();
-      for (const c of db.all("SELECT * FROM calls WHERE status='ringing' AND created_at < ?", [ringCut])) {
+      for (const c of db.all("SELECT * FROM calls WHERE status='ringing' AND started_at < ?", [ringCut])) {
         db.run("UPDATE calls SET status='missed', ended_at=? WHERE id=?", [now(), c.id]);
         io.to(`user:${c.caller_id}`).emit('call:update', { callId: c.id, status: 'missed' });
         io.to(`user:${c.callee_id}`).emit('call:update', { callId: c.id, status: 'missed' });
