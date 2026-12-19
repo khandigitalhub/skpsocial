@@ -123,9 +123,10 @@ async function main() {
     res.sendFile(f);
   };
   app.get(ADMIN_PATH, sendHtml('admin.html'));
-  app.get(`${ADMIN_PATH}/*`, sendHtml('admin.html'));
+  app.get(`${ADMIN_PATH}/{*splat}`, sendHtml('admin.html'));
   app.use('/api', (req, res) => fail(res, 404, 'API endpoint not found', 'not_found'));
-  app.get('/*splat', sendHtml('index.html'));
+  app.get('/', sendHtml('index.html'));
+  app.get('/{*splat}', sendHtml('index.html'));
 
   // --- Error handling (never leak internals; keep a safe log) ---
   app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
