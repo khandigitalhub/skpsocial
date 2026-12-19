@@ -1,0 +1,27 @@
+{
+  "name": "skp-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SKP — Shahin Khan Platform: social, creator earning, live streaming, reels, gaming, shopping and digital wallet platform",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "vite build",
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "node --test server/tests/"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.24.1",
+    "socket.io": "^4.7.5",
+    "socket.io-client": "^4.7.5",
+    "sql.js": "^1.10.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.3.3"
+  }
+}
